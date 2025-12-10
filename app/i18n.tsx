@@ -54,6 +54,50 @@ interface Translations {
   };
   footer: {
     rights: string;
+    privacy: string;
+  };
+  privacy: {
+    title: string;
+    lastUpdated: string;
+    disclaimer: {
+      title: string;
+      p1: string;
+      p2: string;
+      p3: string;
+    };
+    dataCollection: {
+      title: string;
+      p1: string;
+      p2: string;
+      items: string[];
+    };
+    googleAccount: {
+      title: string;
+      p1: string;
+      p2: string;
+    };
+    localStorage: {
+      title: string;
+      p1: string;
+      items: string[];
+    };
+    thirdParty: {
+      title: string;
+      p1: string;
+    };
+    children: {
+      title: string;
+      p1: string;
+    };
+    changes: {
+      title: string;
+      p1: string;
+    };
+    contact: {
+      title: string;
+      p1: string;
+    };
+    backToHome: string;
   };
 }
 
@@ -114,6 +158,60 @@ const translations: Record<Language, Translations> = {
     },
     footer: {
       rights: "All rights reserved.",
+      privacy: "Privacy Policy",
+    },
+    privacy: {
+      title: "Privacy Policy",
+      lastUpdated: "Last updated: December 2024",
+      disclaimer: {
+        title: "Disclaimer",
+        p1: "TaskFlow is an unofficial client for Google Tasks. It is not affiliated with, sponsored by, or endorsed by Google LLC.",
+        p2: "Google, Google Tasks, and related marks are trademarks of Google LLC. The use of these trademarks does not imply any affiliation with or endorsement by Google LLC.",
+        p3: "The developer assumes no responsibility for any data loss, service interruptions, or other issues arising from the use of this application. Users are advised to regularly back up important data and use the app at their own discretion.",
+      },
+      dataCollection: {
+        title: "Data Collection",
+        p1: "TaskFlow does not collect, store, or transmit any personal information to external servers. We are committed to protecting your privacy.",
+        p2: "Specifically, TaskFlow does NOT collect:",
+        items: [
+          "Personal identification information",
+          "Usage analytics or statistics",
+          "Location data",
+          "Device information",
+          "Any form of tracking data",
+        ],
+      },
+      googleAccount: {
+        title: "Google Account Integration",
+        p1: "TaskFlow connects directly to Google Tasks through your Google account using official Google APIs. Authentication is handled securely through Google's OAuth 2.0 protocol.",
+        p2: "Your Google account credentials are never stored by TaskFlow. All authentication tokens are securely managed by the operating system's keychain and are only used to communicate with Google's servers.",
+      },
+      localStorage: {
+        title: "Local Data Storage",
+        p1: "All data is stored locally on your device. This includes:",
+        items: [
+          "Cached task data for offline access",
+          "App preferences and settings",
+          "Account configuration (excluding passwords)",
+        ],
+      },
+      thirdParty: {
+        title: "Third-Party Services",
+        p1: "TaskFlow only communicates with Google's official APIs to sync your tasks. No data is shared with any other third-party services, advertisers, or analytics providers.",
+      },
+      children: {
+        title: "Children's Privacy",
+        p1: "TaskFlow is not directed at children under the age of 13. We do not knowingly collect any information from children.",
+      },
+      changes: {
+        title: "Changes to This Policy",
+        p1: "We may update this privacy policy from time to time. Any changes will be reflected on this page with an updated revision date. We encourage you to review this policy periodically.",
+      },
+      contact: {
+        title: "Contact",
+        p1: "If you have any questions or concerns about this privacy policy or TaskFlow's practices, please contact us through the App Store.",
+      },
+      backToHome: "Back to Home",
     },
   },
   ko: {
@@ -172,6 +270,60 @@ const translations: Record<Language, Translations> = {
     },
     footer: {
       rights: "All rights reserved.",
+      privacy: "개인정보 처리방침",
+    },
+    privacy: {
+      title: "개인정보 처리방침",
+      lastUpdated: "최종 업데이트: 2024년 12월",
+      disclaimer: {
+        title: "면책 조항",
+        p1: "TaskFlow는 Google Tasks의 비공식 클라이언트입니다. Google LLC와 제휴, 후원 또는 승인 관계가 없습니다.",
+        p2: "Google, Google Tasks 및 관련 마크는 Google LLC의 상표입니다. 이러한 상표의 사용은 Google LLC와의 제휴 또는 승인을 의미하지 않습니다.",
+        p3: "본 앱 사용으로 인한 데이터 손실, 서비스 중단 또는 기타 문제에 대해 개발자는 책임을 지지 않습니다. 사용자는 중요한 데이터를 정기적으로 백업하고, 본인의 판단 하에 앱을 사용하시기 바랍니다.",
+      },
+      dataCollection: {
+        title: "개인정보 수집",
+        p1: "TaskFlow는 사용자의 개인정보를 수집, 저장하거나 외부 서버로 전송하지 않습니다. 저희는 사용자의 개인정보 보호를 최우선으로 합니다.",
+        p2: "구체적으로 TaskFlow는 다음을 수집하지 않습니다:",
+        items: [
+          "개인 식별 정보",
+          "사용 분석 또는 통계",
+          "위치 정보",
+          "기기 정보",
+          "모든 형태의 추적 데이터",
+        ],
+      },
+      googleAccount: {
+        title: "Google 계정 연동",
+        p1: "TaskFlow는 공식 Google API를 통해 사용자의 Google 계정으로 Google Tasks에 직접 연결됩니다. 인증은 Google의 OAuth 2.0 프로토콜을 통해 안전하게 처리됩니다.",
+        p2: "TaskFlow는 사용자의 Google 계정 자격 증명을 저장하지 않습니다. 모든 인증 토큰은 운영 체제의 키체인에서 안전하게 관리되며, Google 서버와의 통신에만 사용됩니다.",
+      },
+      localStorage: {
+        title: "로컬 데이터 저장",
+        p1: "모든 데이터는 사용자의 기기에 로컬로 저장됩니다. 여기에는 다음이 포함됩니다:",
+        items: [
+          "오프라인 접근을 위한 캐시된 태스크 데이터",
+          "앱 환경 설정",
+          "계정 구성 (비밀번호 제외)",
+        ],
+      },
+      thirdParty: {
+        title: "제3자 서비스",
+        p1: "TaskFlow는 태스크 동기화를 위해 Google의 공식 API와만 통신합니다. 다른 제3자 서비스, 광고주 또는 분석 제공업체와는 데이터를 공유하지 않습니다.",
+      },
+      children: {
+        title: "아동 개인정보 보호",
+        p1: "TaskFlow는 13세 미만의 아동을 대상으로 하지 않습니다. 저희는 아동으로부터 어떠한 정보도 의도적으로 수집하지 않습니다.",
+      },
+      changes: {
+        title: "정책 변경",
+        p1: "본 개인정보 처리방침은 수시로 업데이트될 수 있습니다. 모든 변경 사항은 업데이트된 개정일과 함께 이 페이지에 반영됩니다. 정기적으로 본 정책을 검토하시기 바랍니다.",
+      },
+      contact: {
+        title: "문의",
+        p1: "본 개인정보 처리방침 또는 TaskFlow의 관행에 대해 질문이나 우려 사항이 있으시면 App Store를 통해 문의해 주세요.",
+      },
+      backToHome: "홈으로 돌아가기",
     },
   },
 };

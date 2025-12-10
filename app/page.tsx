@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { LanguageProvider, useLanguage } from "./i18n";
+import Link from "next/link";
+import { useLanguage } from "./i18n";
 
 function LanguageToggle() {
   const { language, setLanguage } = useLanguage();
@@ -68,7 +69,7 @@ function HomePage() {
       <section className="relative flex min-h-screen flex-col items-center justify-center px-6 pt-14">
         <div className="absolute inset-0 bg-gradient-to-b from-blue-50/50 via-transparent to-transparent dark:from-blue-950/20" />
         <div className="relative mx-auto max-w-5xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2 text-sm font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+          <div className="mt-8 mb-6 inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2 text-sm font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75"></span>
               <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-500"></span>
@@ -290,14 +291,16 @@ function HomePage() {
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
             {t.features.darkMode.description}
           </p>
-          <div className="group mt-16 cursor-pointer overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-800 to-zinc-900 p-2 shadow-2xl transition-all duration-500 ease-out hover:scale-105 hover:shadow-3xl">
-            <Image
-              src="/image/7.png"
-              alt="Dark Mode Support"
-              width={1920}
-              height={1080}
-              className="rounded-xl transition-transform duration-500 ease-out group-hover:scale-105"
-            />
+          <div className="mt-16 flex justify-center">
+            <div className="group cursor-pointer overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-800 to-zinc-900 p-2 shadow-2xl transition-all duration-500 ease-out hover:scale-110 hover:shadow-3xl">
+              <Image
+                src="/image/7.png"
+                alt="Dark Mode Support"
+                width={600}
+                height={800}
+                className="rounded-xl transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -353,9 +356,17 @@ function HomePage() {
                 TaskFlow
               </span>
             </div>
-            <p className="text-sm text-zinc-500">
-              &copy; {new Date().getFullYear()} TaskFlow. {t.footer.rights}
-            </p>
+            <div className="flex items-center gap-6">
+              <Link
+                href="/privacy"
+                className="text-sm text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors"
+              >
+                {t.footer.privacy}
+              </Link>
+              <p className="text-sm text-zinc-500">
+                &copy; {new Date().getFullYear()} TaskFlow. {t.footer.rights}
+              </p>
+            </div>
           </div>
         </div>
       </footer>
@@ -364,9 +375,5 @@ function HomePage() {
 }
 
 export default function Home() {
-  return (
-    <LanguageProvider>
-      <HomePage />
-    </LanguageProvider>
-  );
+  return <HomePage />;
 }

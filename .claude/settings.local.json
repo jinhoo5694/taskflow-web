@@ -2,7 +2,18 @@
   "permissions": {
     "allow": [
       "Bash(npm run build:*)",
-      "Bash(npm install)"
+      "Bash(npm install)",
+      "Bash(npm install:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(scoop bucket add:*)",
+      "Bash(scoop install:*)",
+      "Bash(powershell -Command \"scoop bucket add dinodanic https://github.com/dinoDanic/scoop-bucket; scoop install diny\")",
+      "WebFetch(domain:api.github.com)",
+      "Bash(powershell -Command \"\n# Create bin directory if it doesn''t exist\n$binPath = \"\"$env:USERPROFILE\\bin\"\"\nif (!(Test-Path $binPath)) { New-Item -ItemType Directory -Path $binPath }\n\n# Download diny\n$url = ''https://github.com/dinoDanic/diny/releases/download/v0.5.0/diny_Windows_x86_64.zip''\n$zipPath = \"\"$env:TEMP\\diny.zip\"\"\nInvoke-WebRequest -Uri $url -OutFile $zipPath\n\n# Extract to bin folder\nExpand-Archive -Path $zipPath -DestinationPath $binPath -Force\n\n# Clean up\nRemove-Item $zipPath\n\nWrite-Host ''diny installed to:'' $binPath\nGet-ChildItem $binPath\n\")",
+      "Bash(powershell -Command \"New-Item -ItemType Directory -Path $HOME\\bin -Force; Invoke-WebRequest -Uri ''https://github.com/dinoDanic/diny/releases/download/v0.5.0/diny_Windows_x86_64.zip'' -OutFile $HOME\\diny.zip; Expand-Archive -Path $HOME\\diny.zip -DestinationPath $HOME\\bin -Force; Remove-Item $HOME\\diny.zip; Get-ChildItem $HOME\\bin\")",
+      "Bash(powershell -Command \"$HOME\\bin\\diny.exe --version\")",
+      "Bash(powershell -Command \"Get-ChildItem -Recurse -Filter ''diny.exe'' -Path C:\\Users\\Charles | Select-Object -First 5 FullName\")",
+      "Bash(powershell -Command:*)"
     ]
   }
 }
