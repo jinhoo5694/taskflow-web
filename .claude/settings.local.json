@@ -13,7 +13,8 @@
       "Bash(powershell -Command \"New-Item -ItemType Directory -Path $HOME\\bin -Force; Invoke-WebRequest -Uri ''https://github.com/dinoDanic/diny/releases/download/v0.5.0/diny_Windows_x86_64.zip'' -OutFile $HOME\\diny.zip; Expand-Archive -Path $HOME\\diny.zip -DestinationPath $HOME\\bin -Force; Remove-Item $HOME\\diny.zip; Get-ChildItem $HOME\\bin\")",
       "Bash(powershell -Command \"$HOME\\bin\\diny.exe --version\")",
       "Bash(powershell -Command \"Get-ChildItem -Recurse -Filter ''diny.exe'' -Path C:\\Users\\Charles | Select-Object -First 5 FullName\")",
-      "Bash(powershell -Command:*)"
+      "Bash(powershell -Command:*)",
+      "Bash(git remote add:*)"
     ]
   }
 }
