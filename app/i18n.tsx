@@ -50,7 +50,11 @@ interface Translations {
   cta: {
     title: string;
     subtitle: string;
-    button: string;
+    appStoreButton: string;
+    downloadButton: string;
+  };
+  toast: {
+    appStoreComingSoon: string;
   };
   footer: {
     rights: string;
@@ -154,7 +158,11 @@ const translations: Record<Language, Translations> = {
     cta: {
       title: "Get started now.",
       subtitle: "Download for free on the Mac App Store.",
-      button: "Download on Mac App Store",
+      appStoreButton: "Mac App Store",
+      downloadButton: "Download",
+    },
+    toast: {
+      appStoreComingSoon: "Coming soon to the App Store!",
     },
     footer: {
       rights: "All rights reserved.",
@@ -266,7 +274,11 @@ const translations: Record<Language, Translations> = {
     cta: {
       title: "지금 바로 시작하세요.",
       subtitle: "Mac App Store에서 무료로 다운로드하세요.",
-      button: "Mac App Store에서 다운로드",
+      appStoreButton: "Mac App Store",
+      downloadButton: "다운로드",
+    },
+    toast: {
+      appStoreComingSoon: "App Store 출시 준비 중입니다!",
     },
     footer: {
       rights: "All rights reserved.",
