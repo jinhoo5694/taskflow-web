@@ -444,7 +444,7 @@ function HomePage() {
             </div>
             <div className="flex items-center gap-6">
               <Link
-                href="/privacy"
+                href="/privacy-final"
                 className="text-sm text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors"
               >
                 {t.footer.privacy}

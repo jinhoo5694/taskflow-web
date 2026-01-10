@@ -85,6 +85,17 @@ interface Translations {
       p1: string;
       items: string[];
     };
+    dataProtection: {
+      title: string;
+      p1: string;
+      items: string[];
+    };
+    dataRetention: {
+      title: string;
+      p1: string;
+      items: string[];
+      p2: string;
+    };
     thirdParty: {
       title: string;
       p1: string;
@@ -203,6 +214,28 @@ const translations: Record<Language, Translations> = {
           "Account configuration (excluding passwords)",
         ],
       },
+      dataProtection: {
+        title: "Data Protection",
+        p1: "TaskFlow implements the following security measures to protect your data:",
+        items: [
+          "Secure Authentication: We use Google's OAuth 2.0 protocol for authentication, ensuring your Google credentials are never exposed to or stored by TaskFlow.",
+          "Encrypted Token Storage: Authentication tokens are securely stored in your operating system's keychain (macOS Keychain), which provides hardware-level encryption.",
+          "Encrypted Data Transmission: All communication with Google servers is encrypted using HTTPS/TLS protocols.",
+          "Minimal Data Access: TaskFlow only requests the minimum permissions necessary to manage your Google Tasks (read and write access to Google Tasks only).",
+          "No Server Storage: TaskFlow does not operate any external servers. All your data remains on your device and Google's servers.",
+        ],
+      },
+      dataRetention: {
+        title: "Data Retention and Deletion",
+        p1: "TaskFlow handles your Google user data as follows:",
+        items: [
+          "Local Cache: Task data is cached locally on your device for offline access and performance. This cache is automatically updated when you sync with Google Tasks.",
+          "Data Deletion: You can delete all locally stored data at any time by removing the app from your device. This will remove all cached tasks, preferences, and authentication tokens.",
+          "Account Removal: When you remove a Google account from TaskFlow, all associated authentication tokens and cached data for that account are immediately deleted from your device.",
+          "No Remote Retention: Since TaskFlow does not store any data on external servers, there is no remote data to retain or delete.",
+        ],
+        p2: "To revoke TaskFlow's access to your Google account, visit your Google Account settings at https://myaccount.google.com/permissions and remove TaskFlow from the list of connected apps.",
+      },
       thirdParty: {
         title: "Third-Party Services",
         p1: "TaskFlow only communicates with Google's official APIs to sync your tasks. No data is shared with any other third-party services, advertisers, or analytics providers.",
@@ -318,6 +351,28 @@ const translations: Record<Language, Translations> = {
           "앱 환경 설정",
           "계정 구성 (비밀번호 제외)",
         ],
+      },
+      dataProtection: {
+        title: "데이터 보호",
+        p1: "TaskFlow는 사용자의 데이터를 보호하기 위해 다음과 같은 보안 조치를 구현합니다:",
+        items: [
+          "안전한 인증: Google의 OAuth 2.0 프로토콜을 사용하여 인증하므로, Google 자격 증명이 TaskFlow에 노출되거나 저장되지 않습니다.",
+          "암호화된 토큰 저장: 인증 토큰은 운영 체제의 키체인(macOS Keychain)에 안전하게 저장되며, 하드웨어 수준의 암호화를 제공합니다.",
+          "암호화된 데이터 전송: Google 서버와의 모든 통신은 HTTPS/TLS 프로토콜을 사용하여 암호화됩니다.",
+          "최소 데이터 접근: TaskFlow는 Google Tasks 관리에 필요한 최소한의 권한만 요청합니다(Google Tasks 읽기 및 쓰기 권한만).",
+          "서버 저장 없음: TaskFlow는 외부 서버를 운영하지 않습니다. 모든 데이터는 사용자의 기기와 Google 서버에만 남아 있습니다.",
+        ],
+      },
+      dataRetention: {
+        title: "데이터 보존 및 삭제",
+        p1: "TaskFlow는 Google 사용자 데이터를 다음과 같이 처리합니다:",
+        items: [
+          "로컬 캐시: 오프라인 접근과 성능을 위해 태스크 데이터가 기기에 로컬로 캐시됩니다. 이 캐시는 Google Tasks와 동기화할 때 자동으로 업데이트됩니다.",
+          "데이터 삭제: 기기에서 앱을 제거하면 언제든지 로컬에 저장된 모든 데이터를 삭제할 수 있습니다. 이렇게 하면 캐시된 모든 태스크, 환경 설정 및 인증 토큰이 제거됩니다.",
+          "계정 제거: TaskFlow에서 Google 계정을 제거하면, 해당 계정과 관련된 모든 인증 토큰과 캐시된 데이터가 기기에서 즉시 삭제됩니다.",
+          "원격 보존 없음: TaskFlow는 외부 서버에 데이터를 저장하지 않으므로, 보존하거나 삭제할 원격 데이터가 없습니다.",
+        ],
+        p2: "TaskFlow의 Google 계정 액세스를 취소하려면 https://myaccount.google.com/permissions 에서 Google 계정 설정을 방문하여 연결된 앱 목록에서 TaskFlow를 제거하세요.",
       },
       thirdParty: {
         title: "제3자 서비스",

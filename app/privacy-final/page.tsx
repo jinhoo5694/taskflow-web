@@ -131,6 +131,39 @@ function PrivacyContent() {
             </ul>
           </section>
 
+          {/* Data Protection */}
+          <section className="mb-12">
+            <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
+              {t.privacy.dataProtection.title}
+            </h2>
+            <p className="mt-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              {t.privacy.dataProtection.p1}
+            </p>
+            <ul className="mt-4 list-disc list-inside space-y-2 text-zinc-600 dark:text-zinc-400">
+              {t.privacy.dataProtection.items.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Data Retention */}
+          <section className="mb-12">
+            <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
+              {t.privacy.dataRetention.title}
+            </h2>
+            <p className="mt-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              {t.privacy.dataRetention.p1}
+            </p>
+            <ul className="mt-4 list-disc list-inside space-y-2 text-zinc-600 dark:text-zinc-400">
+              {t.privacy.dataRetention.items.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              {t.privacy.dataRetention.p2}
+            </p>
+          </section>
+
           {/* Third Party */}
           <section className="mb-12">
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
