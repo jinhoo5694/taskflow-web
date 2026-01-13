@@ -6,7 +6,18 @@ type Language = "en" | "ko";
 
 interface Translations {
   nav: {
-    download: string;
+    betaSignup: string;
+  };
+  betaSignup: {
+    ctaButton: string;
+    modalTitle: string;
+    emailPlaceholder: string;
+    consent: string;
+    submit: string;
+    submitting: string;
+    success: string;
+    error: string;
+    close: string;
   };
   hero: {
     badge: string;
@@ -51,7 +62,6 @@ interface Translations {
     title: string;
     subtitle: string;
     appStoreButton: string;
-    downloadButton: string;
   };
   toast: {
     appStoreComingSoon: string;
@@ -119,7 +129,18 @@ interface Translations {
 const translations: Record<Language, Translations> = {
   en: {
     nav: {
-      download: "Download",
+      betaSignup: "Beta Signup",
+    },
+    betaSignup: {
+      ctaButton: "Apply for Beta",
+      modalTitle: "Beta Tester Signup",
+      emailPlaceholder: "Enter your email",
+      consent: "I agree to receive beta test information via email",
+      submit: "Submit",
+      submitting: "Submitting...",
+      success: "Thank you! We'll contact you soon.",
+      error: "Something went wrong. Please try again.",
+      close: "Close",
     },
     hero: {
       badge: "Native Mac App",
@@ -168,9 +189,8 @@ const translations: Record<Language, Translations> = {
     },
     cta: {
       title: "Get started now.",
-      subtitle: "Download for free on the Mac App Store.",
+      subtitle: "Join our beta testing program.",
       appStoreButton: "Mac App Store",
-      downloadButton: "Download",
     },
     toast: {
       appStoreComingSoon: "Coming soon to the App Store!",
@@ -257,7 +277,18 @@ const translations: Record<Language, Translations> = {
   },
   ko: {
     nav: {
-      download: "다운로드",
+      betaSignup: "베타 신청",
+    },
+    betaSignup: {
+      ctaButton: "베타 테스터 신청",
+      modalTitle: "베타 테스터 신청",
+      emailPlaceholder: "이메일을 입력하세요",
+      consent: "베타 테스트 안내를 위해 이메일을 수집하는 것에 동의합니다",
+      submit: "신청하기",
+      submitting: "신청 중...",
+      success: "감사합니다! 곧 연락드리겠습니다.",
+      error: "오류가 발생했습니다. 다시 시도해주세요.",
+      close: "닫기",
     },
     hero: {
       badge: "Mac 전용 네이티브 앱",
@@ -306,9 +337,8 @@ const translations: Record<Language, Translations> = {
     },
     cta: {
       title: "지금 바로 시작하세요.",
-      subtitle: "Mac App Store에서 무료로 다운로드하세요.",
+      subtitle: "베타 테스트 프로그램에 참여하세요.",
       appStoreButton: "Mac App Store",
-      downloadButton: "다운로드",
     },
     toast: {
       appStoreComingSoon: "App Store 출시 준비 중입니다!",

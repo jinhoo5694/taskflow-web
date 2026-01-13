@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useLanguage } from "./i18n";
+import { BetaSignupModal } from "./components/BetaSignupModal";
 
 function Toast({ message, isVisible, onClose }: { message: string; isVisible: boolean; onClose: () => void }) {
   useEffect(() => {
@@ -73,9 +74,14 @@ function LanguageToggle() {
 function HomePage() {
   const { t } = useLanguage();
   const [showToast, setShowToast] = useState(false);
+  const [showBetaModal, setShowBetaModal] = useState(false);
 
   const handleAppStoreClick = () => {
     setShowToast(true);
+  };
+
+  const handleBetaSignupClick = () => {
+    setShowBetaModal(true);
   };
 
   return (
@@ -97,14 +103,12 @@ function HomePage() {
           </div>
           <div className="flex items-center gap-4">
             <LanguageToggle />
-            <a
-              href="https://drive.google.com/file/d/1QKxKqN_y1D6C77AMk_uX9y_VkgNV-QFh/view?usp=drive_link"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={handleBetaSignupClick}
               className="rounded-full bg-blue-500 px-5 py-2 text-sm font-medium text-white transition-all hover:bg-blue-600 hover:scale-105"
             >
-              {t.nav.download}
-            </a>
+              {t.nav.betaSignup}
+            </button>
           </div>
         </div>
       </nav>
@@ -131,10 +135,8 @@ function HomePage() {
             </span>
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <a
-              href="https://drive.google.com/file/d/1QKxKqN_y1D6C77AMk_uX9y_VkgNV-QFh/view?usp=drive_link"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={handleBetaSignupClick}
               className="group flex items-center gap-2 rounded-full bg-blue-500 px-8 py-4 text-lg font-medium text-white transition-all hover:bg-blue-600 hover:scale-105"
             >
               <svg
@@ -147,11 +149,11 @@ function HomePage() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                 />
               </svg>
-              {t.cta.downloadButton}
-            </a>
+              {t.betaSignup.ctaButton}
+            </button>
             <button
               onClick={handleAppStoreClick}
               className="group flex items-center gap-2 rounded-full bg-zinc-900 px-8 py-4 text-lg font-medium text-white transition-all hover:bg-zinc-800 hover:scale-105 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
@@ -388,10 +390,8 @@ function HomePage() {
             {t.cta.subtitle}
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <a
-              href="https://drive.google.com/file/d/1QKxKqN_y1D6C77AMk_uX9y_VkgNV-QFh/view?usp=drive_link"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={handleBetaSignupClick}
               className="group inline-flex items-center gap-3 rounded-full bg-blue-500 px-8 py-4 text-lg font-medium text-white transition-all hover:bg-blue-600 hover:scale-105"
             >
               <svg
@@ -404,11 +404,11 @@ function HomePage() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                 />
               </svg>
-              {t.cta.downloadButton}
-            </a>
+              {t.betaSignup.ctaButton}
+            </button>
             <button
               onClick={handleAppStoreClick}
               className="group inline-flex items-center gap-3 rounded-full bg-zinc-900 px-8 py-4 text-lg font-medium text-white transition-all hover:bg-zinc-800 hover:scale-105 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
@@ -462,6 +462,12 @@ function HomePage() {
         message={t.toast.appStoreComingSoon}
         isVisible={showToast}
         onClose={() => setShowToast(false)}
+      />
+
+      {/* Beta Signup Modal */}
+      <BetaSignupModal
+        isOpen={showBetaModal}
+        onClose={() => setShowBetaModal(false)}
       />
     </div>
   );
